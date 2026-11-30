@@ -22,6 +22,7 @@ Project Poster (in the Docs folder)\
 
 ### Updates Fall 2026
 [Project Poster](https://github.com/GGC-SD/SatisfeedSchools/blob/main/docs-Fall2026/SatisfeedFlyer.pdf)
+[Final Report](https://youtu.be/d2-rGP5RyPs)
 
 ## Technologies
 - Next.js
