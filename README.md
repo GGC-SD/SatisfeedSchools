@@ -21,8 +21,10 @@ Project Poster (in the Docs folder)\
 [Final Report](https://github.com/GGC-SD/SatisfeedSchools/blob/main/docs-Fall2025/Satisfeed%20Dashboard%20Final%20Report.pdf)
 
 ### Updates Fall 2026
+[Project Demo Vlog](https://youtu.be/d2-rGP5RyPs)
 [Project Poster](https://github.com/GGC-SD/SatisfeedSchools/blob/main/docs-Fall2026/SatisfeedFlyer.pdf)\
-[Final Vlog](https://youtu.be/d2-rGP5RyPs)
+
+
 
 ## Technologies
 - Next.js
