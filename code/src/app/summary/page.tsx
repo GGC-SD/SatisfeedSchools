@@ -9,6 +9,7 @@ import { useAuth } from "@/firebase/authContext";
 import { useRouter } from "next/navigation";
 import { canUseAdminPages } from "@/firebase/roles";
 import { auth } from "@/firebase/firebaseConfig";
+import SidebarLayout from "@/components/ui/sidebar-layout";
 
 const summarySections = [
     { name: "Yearly Summary", key: "yearly_summary" },
@@ -114,12 +115,10 @@ export default function Page() {
 }
 
     return (
-        <Container fluid>
-            <Row>
-                <Col md={1} className="d-none d-md-block p-0" style={{ position: "sticky", top: 0, height: "100vh", overflowY: "auto", minWidth: "240px" }}>
-                    <SidebarNav />
-                </Col>
-                <Col className="p-4 max-w-[70vw] mx-auto">
+        <Container fluid className="p-0">
+            <SidebarLayout>
+            <Row className="m-0">
+                <Col xs={12} className="dashboard-content-padding py-4">
                     <div className="text-center py-6">
                         <h1 className="text-4xl font-bold text-gray-800">Summary Overview</h1>
                     </div>
@@ -217,6 +216,7 @@ export default function Page() {
                     </Row>
                 </Col>
             </Row>
+            </SidebarLayout>
         </Container>
     );
 }

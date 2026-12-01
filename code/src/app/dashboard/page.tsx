@@ -12,6 +12,7 @@ import { useAuth } from "@/firebase/authContext";
 import { useRouter } from "next/navigation";
 import { canUseAdminPages } from "@/firebase/roles";
 import { auth } from "@/firebase/firebaseConfig";
+import SidebarLayout from "@/components/ui/sidebar-layout";
 
 interface Metrics {
     totalPeopleHelped: number;
@@ -144,15 +145,10 @@ export default function Dashboard() {
 
     return (
         <Container fluid className="p-0">
-            <Row className="m-0">
-                <Col md={2} className="d-none d-md-block p-0" style={{ position: "sticky", top: 0, height: "100vh", overflowY: "auto" }}>
-                    <SidebarNav
-                        language={language}
-                        setLanguage={setLanguage}
-                    />
-                </Col>
+            <SidebarLayout>
 
-                <Col md={10} lg={10} className="pt-5 pb-2 d-flex flex-column min-vh-100">
+        <Row className="m-0">
+            <Col xs={12} className="dashboard-content-padding pt-5 pb-2 d-flex flex-column min-vh-100">
                     <div style={{margin: "0 auto"}}>
                         {/* Dashboard Header */}
                             <div className="dashboard-main-header d-flex align-items-center justify-content-center gap-2">
@@ -259,6 +255,7 @@ export default function Dashboard() {
                     </footer>
                 </Col>
             </Row>
+            </SidebarLayout>
         </Container>
     );
 }

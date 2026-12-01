@@ -266,6 +266,19 @@ h6 {
     align-items: center;
 }
 
+@media (min-width: 768px) {
+  .sidebar-page-layout:has(> .sidebar-container.sidebar-open) {
+    padding-left: var(--sidebar-width);
+  }
+  .row > .dashboard-content-padding {
+    padding-inline: 2.5rem;
+}
+}
+
+.sidebar-page-layout .auth-page {
+    width: 100%;
+}
+
 
 /* Pantry map navigation buttons */
 .pantry-map .maplibregl-ctrl-group button {

@@ -35,7 +35,7 @@ const NavLink = ({ href, active, children, onClick = () => {} }: {
 export default function SidebarNav() {
     const { language, setLanguage } = useLanguage();
     const [showMobileMenu, setShowMobileMenu] = useState(false);
-    const [showDesktopMenu, setShowDesktopMenu] = useState(false);
+    const [showDesktopMenu, setShowDesktopMenu] = useState(true);
     const pathname = usePathname();
     
     const { user, loading, role, roleLoading, roleError } = useAuth()
