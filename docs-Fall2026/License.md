@@ -20,3 +20,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+---
+
+## Project Acknowledgments
+
+**Project:** Satisfeed Schools  
+**Development team:** Team Satisfeed  
+**Institution:** Georgia Gwinnett College  
+**Client:** Tim Turner
+
+Satisfeed Schools was developed by Team Satisfeed as a Georgia Gwinnett
+College student software project in collaboration with the project client,
+Tim Turner.
+
+These acknowledgments are provided for project identification and do not
+change the terms or conditions of the MIT License above.

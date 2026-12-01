@@ -16,6 +16,23 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Public map data
+
+Schools, libraries, and pantries load from JSON files to avoid
+reading their Firestore collections whenever someone uses the map.
+
+After changing location data in Firestore, run this from the `code\` folder:
+
+```bash
+npx tsx scripts/export-public-data.ts
+```
+
+The script requires the approved `serviceaccountkey.json`.
+It reads Firestore once per export and updates the three JSON files
+in public/data: libraries, pantries, and schools. Review and commit the updated files.
+
+Visitors do not need credentials. Refresh the page to load updated data.
+
 ## Import Georgia food pantries
 
 The pantry importer follows the same workflow as the school and library
@@ -35,6 +52,28 @@ Firestore document IDs use the stable form `feedam_<resource id>`, so reruns
 update records instead of duplicating them. The import preserves FeedAM's
 upstream source and last-verification date. Data attribution: Data from Feed
 America, [feedam.org](https://feedam.org), EIN 92-1761881 (CC BY 4.0).
+
+## Import NCES school lunch statistics
+
+Export a school-level ELSi CSV or ZIP containing the 12-digit NCES school ID,
+free-lunch eligible students, reduced-price eligible students, and the combined
+free/reduced count. First run the importer without `--commit` to verify the
+source rows and Firestore ID matches:
+
+```bash
+npm run import:school-lunch -- ELSIexport.csv
+```
+
+After reviewing the summary, apply the supplemental fields:
+
+```bash
+npm run import:school-lunch -- ELSIexport.csv --commit
+```
+
+The importer updates only `lunchStats.*` on existing documents in the
+`schools` collection. It does not write `enrollment`, create incomplete school
+documents, or replace the rest of a school document. Rows containing NCES
+missing/data-quality symbols or non-reconciling totals are skipped.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

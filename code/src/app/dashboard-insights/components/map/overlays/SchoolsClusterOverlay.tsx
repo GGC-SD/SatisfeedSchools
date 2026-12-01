@@ -6,8 +6,7 @@ import maplibregl, {
   MapLayerMouseEvent,
   MapGeoJSONFeature,
 } from "maplibre-gl";
-import { db } from "@/firebase/firebaseConfig";
-import { collection, getDocs, query } from "firebase/firestore";
+import { getPublicData } from "@/firebase/publicData";
 import {
   replaceFixedRadiusFromCenter,
   clearFixedRadius,
@@ -38,9 +37,49 @@ type Props = {
  */
 type SchoolDoc = {
   name?: string;
+  county?: string;
+  enrollment?: number | null;
   state?: string;
   coords?: { lat: number; lng: number };
+  lunchStats?: {
+    schoolYear?: string;
+    freeEligible?: number | null;
+    reducedPriceEligible?: number | null;
+    totalEligible?: number | null;
+  };
 };
+
+const NOT_AVAILABLE = "Not available";
+
+function formatCount(value: unknown) {
+  return typeof value === "number" && Number.isFinite(value)
+    ? new Intl.NumberFormat("en-US").format(value)
+    : NOT_AVAILABLE;
+}
+
+function appendTooltipRow(
+  container: HTMLElement,
+  labelText: string,
+  valueText: string
+) {
+  const row = document.createElement("div");
+  const label = document.createElement("strong");
+  const value = document.createElement("span");
+
+  label.textContent = `${labelText}: `;
+  value.textContent = valueText;
+  row.append(label, value);
+  container.append(row);
+}
+
+function appendTooltipSection(container: HTMLElement, title: string) {
+  const heading = document.createElement("div");
+  const label = document.createElement("strong");
+  heading.style.marginTop = "0.4rem";
+  label.textContent = title;
+  heading.append(label);
+  container.append(heading);
+}
 
 /**
  * SchoolsClusterOverlay
@@ -87,8 +126,7 @@ export default function SchoolsClusterOverlay({
      * add a clustered source with 3 layers: clusters, cluster-count symbol, and unclustered points.
      */
     async function draw() {
-      const q = query(collection(db, "schools"));
-      const snap = await getDocs(q);
+      const snap = await getPublicData("schools");
       if (unmounted) return;
 
       const features = snap.docs.flatMap((docSnap) => {
@@ -102,7 +140,14 @@ export default function SchoolsClusterOverlay({
             properties: {
               id: docSnap.id,
               name: d.name ?? "School",
+              county: d.county ?? "",
+              enrollment: d.enrollment ?? null,
               state: d.state ?? "",
+              lunchSchoolYear: d.lunchStats?.schoolYear ?? "",
+              freeLunchEligible: d.lunchStats?.freeEligible ?? null,
+              reducedPriceLunchEligible:
+                d.lunchStats?.reducedPriceEligible ?? null,
+              totalLunchEligible: d.lunchStats?.totalEligible ?? null,
             },
             geometry: {
               type: "Point" as const,
@@ -116,7 +161,7 @@ export default function SchoolsClusterOverlay({
 
       // Add logo for individual school markers
       if (!m.hasImage(SCHOOL_ICON_ID)) {
-        const schoolIcon = await m.loadImage("/SmallSatisfeedLogoTransp.png");
+        const schoolIcon = await m.loadImage("/small_school_logo.png");
         if (unmounted) return;
         m.addImage(SCHOOL_ICON_ID, schoolIcon.data);
       }
@@ -190,7 +235,7 @@ export default function SchoolsClusterOverlay({
         filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": SCHOOL_ICON_ID,
-          "icon-size": 0.045,
+          "icon-size": 0.05,
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },
@@ -288,9 +333,43 @@ export default function SchoolsClusterOverlay({
       m.getCanvas().style.cursor = "pointer";
 
       const content = document.createElement("div");
-      content.style.whiteSpace = "pre-line";
       content.style.lineHeight = "1.6";
-      content.textContent = "Click to see more info for:\n" + (school.properties?.name ?? "School");
+      content.style.minWidth = "14rem";
+
+      const schoolName = String(school.properties?.name ?? "").trim();
+      const county = String(school.properties?.county ?? "").trim();
+
+      appendTooltipRow(content, "School", schoolName || "School");
+      appendTooltipRow(content, "County", county || NOT_AVAILABLE);
+      appendTooltipRow(
+        content,
+        "Enrollment",
+        formatCount(school.properties?.enrollment)
+      );
+      const lunchSchoolYear = String(
+        school.properties?.lunchSchoolYear ?? ""
+      ).trim();
+      appendTooltipSection(
+        content,
+        lunchSchoolYear
+          ? `Lunch eligibility (${lunchSchoolYear})`
+          : "Lunch eligibility"
+      );
+      appendTooltipRow(
+        content,
+        "Free lunch eligible",
+        formatCount(school.properties?.freeLunchEligible)
+      );
+      appendTooltipRow(
+        content,
+        "Reduced-price eligible",
+        formatCount(school.properties?.reducedPriceLunchEligible)
+      );
+      appendTooltipRow(
+        content,
+        "Free or reduced-price eligible",
+        formatCount(school.properties?.totalLunchEligible)
+      );
 
       tooltip
         .setLngLat((school.geometry as GeoJSON.Point).coordinates as [number, number])

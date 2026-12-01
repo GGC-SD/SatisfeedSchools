@@ -3,10 +3,12 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import type { ReactNode, Dispatch, SetStateAction } from "react"
+import type { ReactNode } from "react"
 import { getAuth, signOut } from "firebase/auth"
 import { Button, Nav, Navbar, Offcanvas } from "react-bootstrap"
 import { useAuth } from "@/firebase/authContext"
+import { canUseAdminPages, canManageAdmins } from "@/firebase/roles"
+import { useLanguage } from "@/components/LanguageContext";
 
 // This component wraps React Bootstrap's Nav.Link with Next.js Link for client-side navigation
 const NavLink = ({ href, active, children, onClick = () => {} }: {
@@ -29,21 +31,16 @@ const NavLink = ({ href, active, children, onClick = () => {} }: {
     )
 }
 
-interface SidebarNavProps {
-    language?: "en" | "es";
-    setLanguage?: Dispatch<SetStateAction<"en" | "es">>;
-}
-
  /* Side Bar Navigation*/
-export default function SidebarNav({language: providedLanguage,setLanguage: providedSetLanguage}: SidebarNavProps = {}) {
-    const [localLanguage, setLocalLanguage] = useState<"en" | "es">("en")
-    const useProvidedLanguage = providedLanguage !== undefined && providedSetLanguage !== undefined
-    const language = useProvidedLanguage ? providedLanguage : localLanguage
-    const setLanguage = useProvidedLanguage ? providedSetLanguage : setLocalLanguage
-    const [showMobileMenu, setShowMobileMenu] = useState(false)
-    const [showDesktopMenu, setShowDesktopMenu] = useState(false)
-    const pathname = usePathname()
-    const { user, loading } = useAuth()
+export default function SidebarNav() {
+    const { language, setLanguage } = useLanguage();
+    const [showMobileMenu, setShowMobileMenu] = useState(false);
+    const [showDesktopMenu, setShowDesktopMenu] = useState(false);
+    const pathname = usePathname();
+    
+    const { user, loading, role, roleLoading, roleError } = useAuth()
+    // wait for the account and role checks before showing private admin pages
+    const showAdminPages = !loading && !roleLoading && !roleError && !!user?.emailVerified && canUseAdminPages(role)
 
     const translations = {
     en: {
@@ -56,6 +53,7 @@ export default function SidebarNav({language: providedLanguage,setLanguage: prov
         logout: "Log Out",
         login: "Log In",
         spanish: "Español",
+        admins: "Manage Admins",
     },
 
     es: {
@@ -68,6 +66,7 @@ export default function SidebarNav({language: providedLanguage,setLanguage: prov
         logout: "Cerrar Sesión",
         login: "Iniciar Sesión",
         english: "English",
+        admins: "Administrar usuarios administradores",
     },
 
 
@@ -84,11 +83,16 @@ export default function SidebarNav({language: providedLanguage,setLanguage: prov
         { path: "/summary", label: t.summary },
         { path: "/upload", label: t.upload },
         { path: "/manage-versions", label: t.versions },
+        ...(canManageAdmins(role) ? [ 
+        { path: "/manage-admins", label: t.admins }
+    ] : []),
     ]
 
-    const navItems = !loading && user
-        ? [...publicNavItems, ...protectedNavItems]
-        : publicNavItems
+    // keeps public pages visible and include admin pages where allowed
+    const navItems = [
+        ...publicNavItems,
+        ...(!loading && user?.emailVerified && showAdminPages ? protectedNavItems : []),
+    ]
 
     const handleLogout = async () => {
         const auth = getAuth()
@@ -121,17 +125,18 @@ export default function SidebarNav({language: providedLanguage,setLanguage: prov
             {/* Desktop Sidebar */}
             <div id="desktop-sidebar" hidden={!showDesktopMenu} className={`d-none d-md-block position-fixed top-0 start-0 sidebar-container ${showDesktopMenu ? "sidebar-open" : "sidebar-closed"}`}>
                 <Navbar bg="dark" variant="dark" className="flex-column align-items-start" style={{ width: "100%", height: "100%" }}>
+
+                    <Navbar.Brand className="sidebar-navigation-title mb-2 w-100">{t.navigation}</Navbar.Brand>
                     <div className="w-100 text-center">
                         {/*https://www.satisfeed.org/ */}
-                        <a href="https://www.satisfeed.org/" target="_blank" rel="noopener noreferrer" className="p-0 d-block">
+                        <a href="https://www.satisfeed.org/" target="_blank" rel="noopener noreferrer" className="p-0 flex justify-center item-center">
                             <img
-                                src="/Satisfeed logo white.png"
+                                src="/Satisfeed logo.svg"
                                 alt="Satisfeed logo"
-                                className="satisfeed-sidebar-logo img-fluid mb-3"
+                                className="h-20 w-auto border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-2 rounded-xl shadow-xl shadow-black/20"
                             />
                         </a>
                     </div>
-                    <Navbar.Brand className="sidebar-navigation-title mb-4 w-100">{t.navigation}</Navbar.Brand>
                     <Nav className="flex-column w-100">
                         {navItems.map((item) => (
                             <NavLink key={item.path} href={item.path} active={pathname === item.path}>

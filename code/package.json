@@ -11,6 +11,8 @@
     "fetch:pantries": "tsx scripts/fetchpantries.ts",
     "fetch:schools": "tsx scripts/fetch.ts",
     "fetch:libraries": "tsx scripts/fetchlibraries.ts",
+    "import:school-lunch": "tsx scripts/importSchoolLunch.ts",
+    "fetch:poverty": "tsx scripts/fetchpoverty.ts",
     "build:docs": "typedoc"
   },
   "dependencies": {
@@ -39,6 +41,7 @@
     "react-bootstrap": "^2.10.9",
     "react-dom": "^19.0.0",
     "recharts": "^2.15.1",
+    "server-only": "^0.0.1",
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {
