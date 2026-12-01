@@ -1,10 +1,9 @@
 "use client";
-import SidebarNav from "@/components/ui/sidebar";
 import Header from "@/app/dashboard-insights/components/ui/header";
 import DashboardContentDisplay from "./components/dashboard-content-display";
 import React, { useEffect, useState } from "react";
 import Footer from "./components/ui/footer";
-import SidebarLayout from "@/components/ui/sidebar-layout";
+import { SidebarLayout } from "@/components/ui/sidebar";
 
 export default function DashboardSchools() {
   return (

@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Header from "@/components/ui/header";
-import SidebarNav from "@/components/ui/sidebar";
 import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
 import VersionSelector from "@/components/VersionSelector";
 import ZipMap from "@/components/ZipMap";
@@ -12,7 +11,7 @@ import { useAuth } from "@/firebase/authContext";
 import { useRouter } from "next/navigation";
 import { canUseAdminPages } from "@/firebase/roles";
 import { auth } from "@/firebase/firebaseConfig";
-import SidebarLayout from "@/components/ui/sidebar-layout";
+import { SidebarLayout } from "@/components/ui/sidebar";
 
 interface Metrics {
     totalPeopleHelped: number;
