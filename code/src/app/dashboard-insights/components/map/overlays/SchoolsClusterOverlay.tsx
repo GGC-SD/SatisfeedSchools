@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import maplibregl, {
   Map as MLMap,
   MapLayerMouseEvent,
@@ -12,6 +12,7 @@ import {
   clearFixedRadius,
   PolygonFeature,
 } from "./click-radius";
+import { useLanguage } from "@/components/LanguageContext";
 
 /**
  * Props for the schools cluster overlay component.
@@ -51,10 +52,10 @@ type SchoolDoc = {
 
 const NOT_AVAILABLE = "Not available";
 
-function formatCount(value: unknown) {
+function formatCount(value: unknown, es: boolean) {
   return typeof value === "number" && Number.isFinite(value)
     ? new Intl.NumberFormat("en-US").format(value)
-    : NOT_AVAILABLE;
+    : es ? "No disponible" : NOT_AVAILABLE;
 }
 
 function appendTooltipRow(
@@ -99,6 +100,13 @@ export default function SchoolsClusterOverlay({
   idSuffix = "",
   onAreaSelect,
 }: Props) {
+  const { language } = useLanguage();
+  const languageRef = useRef(language);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
+
   useEffect(() => {
     if (!map) return;
     const m = map;
@@ -327,54 +335,62 @@ export default function SchoolsClusterOverlay({
 
       // Single School Hover
       const onEnterPoint = (e: MapLayerMouseEvent) => {
-      const school = e.features?.[0];
-      if (!school) return;
+        const school = e.features?.[0];
+        if (!school) return;
 
-      m.getCanvas().style.cursor = "pointer";
+        m.getCanvas().style.cursor = "pointer";
 
-      const content = document.createElement("div");
-      content.style.lineHeight = "1.6";
-      content.style.minWidth = "14rem";
+        const es = languageRef.current === "es";
+        const schoolLabel = es ? "Escuela" : "School";
+        const notAvailable = es ? "No disponible" : NOT_AVAILABLE;
 
-      const schoolName = String(school.properties?.name ?? "").trim();
-      const county = String(school.properties?.county ?? "").trim();
+        const content = document.createElement("div");
+        content.style.lineHeight = "1.6";
+        content.style.minWidth = "14rem";
 
-      appendTooltipRow(content, "School", schoolName || "School");
-      appendTooltipRow(content, "County", county || NOT_AVAILABLE);
-      appendTooltipRow(
-        content,
-        "Enrollment",
-        formatCount(school.properties?.enrollment)
-      );
-      const lunchSchoolYear = String(
-        school.properties?.lunchSchoolYear ?? ""
-      ).trim();
-      appendTooltipSection(
-        content,
-        lunchSchoolYear
-          ? `Lunch eligibility (${lunchSchoolYear})`
-          : "Lunch eligibility"
-      );
-      appendTooltipRow(
-        content,
-        "Free lunch eligible",
-        formatCount(school.properties?.freeLunchEligible)
-      );
-      appendTooltipRow(
-        content,
-        "Reduced-price eligible",
-        formatCount(school.properties?.reducedPriceLunchEligible)
-      );
-      appendTooltipRow(
-        content,
-        "Free or reduced-price eligible",
-        formatCount(school.properties?.totalLunchEligible)
-      );
+        const schoolName = String(school.properties?.name ?? "").trim();
+        const county = String(school.properties?.county ?? "").trim();
+        const lunchSchoolYear = String(school.properties?.lunchSchoolYear ?? "").trim();
+        const lunchTitle = es ? "Elegibilidad para el almuerzo" : "Lunch eligibility";
 
-      tooltip
-        .setLngLat((school.geometry as GeoJSON.Point).coordinates as [number, number])
-        .setDOMContent(content)
-        .addTo(m);
+        appendTooltipRow(content, schoolLabel, schoolName || schoolLabel);
+        appendTooltipRow(content, es ? "Condado" : "County", county || notAvailable);
+
+        appendTooltipRow(
+          content,
+          es ? "Matrícula" : "Enrollment",
+          formatCount(school.properties?.enrollment, es)
+        );
+
+        appendTooltipSection(
+          content,
+          lunchSchoolYear ? `${lunchTitle} (${lunchSchoolYear})` : lunchTitle
+        );
+
+        appendTooltipRow(
+          content,
+          es ? "Elegibles para almuerzo gratuito" : "Free lunch eligible",
+          formatCount(school.properties?.freeLunchEligible, es)
+        );
+
+        appendTooltipRow(
+          content,
+          es ? "Elegibles para almuerzo a precio reducido" : "Reduced-price eligible",
+          formatCount(school.properties?.reducedPriceLunchEligible, es)
+        );
+
+        appendTooltipRow(
+          content,
+          es
+            ? "Elegibles para almuerzo gratuito o a precio reducido"
+            : "Free or reduced-price eligible",
+          formatCount(school.properties?.totalLunchEligible, es)
+        );
+
+        tooltip
+          .setLngLat((school.geometry as GeoJSON.Point).coordinates as [number, number])
+          .setDOMContent(content)
+          .addTo(m);
       };
 
       // Cluster School Hover
@@ -392,17 +408,21 @@ export default function SchoolsClusterOverlay({
 
           if (unmounted || m.getCanvas().style.cursor !== "pointer") return;
 
+          const es = languageRef.current === "es";
+
           const list = document.createElement("div");
           list.style.whiteSpace = "pre-line";
           list.style.lineHeight = "1.4";
-          list.textContent = "Zoom in to see schools in this cluster:";
+          list.textContent = es
+            ? "Acércate para ver las escuelas de este grupo:"
+            : "Zoom in to see schools in this cluster:";
           for (const school of schools) {
             list.textContent += "\n• " + (school.properties?.name ?? "School");
           }
 
           const remaining = Number(feature.properties.point_count) - schools.length;
           if (remaining > 0) {
-            list.textContent += "\nAnd " + remaining + " more.";
+            list.textContent += es ? `\nY ${remaining} más.` : `\nAnd ${remaining} more.`;
           }
           tooltip.setDOMContent(list).addTo(m);
         } 

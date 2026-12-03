@@ -10,6 +10,7 @@ import {
   replaceFixedRadiusFromCenter,
   clearFixedRadius,
 } from "./click-radius";
+import { useLanguage } from "@/components/LanguageContext";
 
 // Place image you want in the project's /public directory.
 const PANTRY_ICON_PATH = "/pantry-marker-icon.png";
@@ -168,6 +169,12 @@ export default function PantryClusterOverlay({
   selectedPantryId,
   onPantryClick,
 }: Props) {
+  const { language } = useLanguage();
+  const languageRef = useRef(language);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
   const [layersReady, setLayersReady] = useState(false);
 
   const onPantryClickRef = useRef(onPantryClick);
@@ -538,9 +545,10 @@ export default function PantryClusterOverlay({
           const content = document.createElement("div");
           content.style.whiteSpace = "pre-line";
           content.style.lineHeight = "1.6";
+          const es = languageRef.current === "es";
           content.textContent =
-            "Click to see more info for:\n" +
-            (pantry.properties?.name ?? "Food pantry");
+            (es ? "Haz clic para ver más información:\n" : "Click to see more info for:\n") +
+            (pantry.properties?.name ?? (es ? "Despensa" : "Food pantry"));
 
           tooltip
             .setLngLat(pantry.geometry.coordinates as [number, number])
@@ -584,11 +592,14 @@ export default function PantryClusterOverlay({
               return;
             }
 
+            const es = languageRef.current === "es";
+
             const list = document.createElement("div");
             list.style.whiteSpace = "pre-line";
             list.style.lineHeight = "1.4";
-            list.textContent =
-              "Zoom in to see pantries in this cluster:";
+            list.textContent = es
+              ? "Acércate para ver las despensas de este grupo:"
+              : "Zoom in to see pantries in this cluster:";
 
             for (const pantry of pantriesInCluster) {
               list.textContent +=
@@ -601,8 +612,7 @@ export default function PantryClusterOverlay({
             const remaining = totalPantries - pantriesInCluster.length;
 
             if (remaining > 0) {
-              list.textContent +=
-                "\nAnd " + remaining + " more. Zoom in to see them.";
+              list.textContent += es ? `\nY ${remaining} más.` : `\nAnd ${remaining} more.`;
             }
 
             tooltip.setDOMContent(list).addTo(m);

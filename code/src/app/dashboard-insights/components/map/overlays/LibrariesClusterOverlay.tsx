@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import maplibregl, {
   Map as MLMap,
   MapLayerMouseEvent,
@@ -13,6 +13,7 @@ import {
   clearFixedRadius,
   PolygonFeature,
 } from "./click-radius";
+import { useLanguage } from "@/components/LanguageContext";
 
 export type LibrarySelection = {
   docId: string; //firestore document id
@@ -54,6 +55,13 @@ export default function LibrariesClusterOverlay({
   idSuffix = "-libraries",
   onAreaSelect,
 }: Props) {
+  const { language } = useLanguage();
+  const languageRef = useRef(language);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
+
   useEffect(() => {
     if (!map) return;
     const m = map;
@@ -282,7 +290,10 @@ export default function LibrariesClusterOverlay({
       const content = document.createElement("div");
       content.style.whiteSpace = "pre-line";
       content.style.lineHeight = "1.4";
-      content.textContent = "Click to see more info for:\n" + (library.properties?.name ?? "Library");
+      const es = languageRef.current === "es";
+      content.textContent =
+        (es ? "Haz clic para ver más información:\n" : "Click to see more info for:\n") +
+        (library.properties?.name ?? (es ? "Biblioteca" : "Library"));
 
       tooltip
         .setLngLat((library.geometry as GeoJSON.Point).coordinates as [number, number])
@@ -305,17 +316,21 @@ export default function LibrariesClusterOverlay({
 
           if (unmounted || canvas.style.cursor !== "pointer") return;
 
+          const es = languageRef.current === "es";
+
           const list = document.createElement("div");
           list.style.whiteSpace = "pre-line";
           list.style.lineHeight = "1.4";
-          list.textContent = "Zoom in to see libraries in this cluster:";
+          list.textContent = es
+            ? "Acércate para ver las bibliotecas de este grupo:"
+            : "Zoom in to see libraries in this cluster:";
           for (const library of libraries) {
             list.textContent += "\n• " + (library.properties?.name ?? "Library");
           }
 
           const remaining = Number(feature.properties.point_count) - libraries.length;
           if (remaining > 0) {
-            list.textContent += "\nAnd " + remaining + " more.";
+            list.textContent += es ? `\nY ${remaining} más.` : `\nAnd ${remaining} more.`;
           }
 
           tooltip.setDOMContent(list).addTo(m);
