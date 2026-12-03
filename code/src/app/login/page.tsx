@@ -4,10 +4,10 @@ import { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { auth } from "@/firebase/firebaseConfig";
 import { signInWithEmailAndPassword, sendEmailVerification, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import { Container, Row, Col, Form, Button, Alert, Card } from "react-bootstrap";
+import { Form, Button, Alert, Card } from "react-bootstrap";
 import { useAuth } from "@/firebase/authContext";
 import Link from "next/link";
-import SidebarNav from "@/components/ui/sidebar";
+import { SidebarLayout } from "@/components/ui/sidebar";
 
 interface LoginForm {
   email: string;
@@ -70,51 +70,46 @@ export default function Login() {
   if (loading || user) return null;
 
   return (
-    <Container fluid className="p-0">
-      <Row className="m-0">
-        <Col md="auto" className="p-0">
-          <SidebarNav />
-        </Col>
-        <Col className="p-0">
-          <Container fluid className="auth-page" style={{ width: "100%" }}>
-            <Row className="h-100 w-100">
-              <Col md={6} className="d-flex align-items-center justify-content-center p-4">
-                <Card className="auth-card p-4">
-                  <h2 className="text-center mb-4">Login</h2>
-                  {error && <Alert variant="danger">{error}</Alert>}
-                  <Form onSubmit={handleSubmit}>
-                    <Form.Group className="mb-3">
-                      <Form.Label>Email</Form.Label>
-                      <Form.Control type="email" name="email" onChange={handleChange} required />
-                    </Form.Group>
-                    <Form.Group className="mb-3">
-                      <Form.Label>Password</Form.Label>
-                      <Form.Control type="password" name="password" onChange={handleChange} required />
-                    </Form.Group>
-                    <div className="d-flex justify-content-center">
-                      <Button type="submit" variant="primary">Login</Button>
-                    </div>
-                  </Form>
+    <SidebarLayout>
+      <main className="login-page">
+        <Card className="login-card">
+          <div className="login-brand">
+            <img src="/Satisfeed logo.svg" alt="Satisfeed" width={260} />
+          </div>
 
-                  {showResend && (
-                    <div className="text-center mt-3">
-                      <Button variant="warning" size="sm" onClick={handleResendVerification}>
-                        Resend Verification Email
-                      </Button>
-                      {resendMessage && <p className="mt-2 text-success">{resendMessage}</p>}
-                    </div>
-                  )}
+          <div className="login-form-panel">
+            <div className="login-form">
+              <h1 className="h3 mb-4">Login</h1>
+              {error && <Alert variant="danger">{error}</Alert>}
+              <Form onSubmit={handleSubmit}>
+                <Form.Group controlId="login-email" className="mb-3">
+                  <Form.Label>Email</Form.Label>
+                  <Form.Control type="email" name="email" autoComplete="username" onChange={handleChange} required />
+                </Form.Group>
+                <Form.Group controlId="login-password" className="mb-3">
+                  <Form.Label>Password</Form.Label>
+                  <Form.Control type="password" name="password" autoComplete="current-password" onChange={handleChange} required />
+                </Form.Group>
+                <Button type="submit" variant="warning" className="login-submit w-100">Login</Button>
+              </Form>
 
-                  <p className="mt-3 text-center">
-                    <Link href="/register">Create Account</Link> |{" "}
-                    <Link href="/forgot-password">Forgot Password?</Link>
-                  </p>
-                </Card>
-              </Col>
-            </Row>
-          </Container>
-        </Col>
-      </Row>
-    </Container>
+              {showResend && (
+                <div className="text-center mt-3">
+                  <Button variant="warning" size="sm" onClick={handleResendVerification}>
+                    Resend Verification Email
+                  </Button>
+                  {resendMessage && <p className="mt-2">{resendMessage}</p>}
+                </div>
+              )}
+
+              <p className="mt-3 mb-0 text-center">
+                <Link href="/register">Create Account</Link> |{" "}
+                <Link href="/forgot-password">Forgot Password?</Link>
+              </p>
+            </div>
+          </div>
+        </Card>
+      </main>
+    </SidebarLayout>
   );
 }
