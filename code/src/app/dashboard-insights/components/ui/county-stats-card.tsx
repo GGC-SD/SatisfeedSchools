@@ -101,46 +101,47 @@ export default function CountyStatsCard({
         {/* Header Section: County + ZIP */}
         <div className="flex flex-col w-full mb-2 text-xl">
           <div className="flex flex-col xl:flex-row xl:justify-between">
-            <div className="font-bold">County:</div>
+            <div className="font-bold">{es ? "Condado:" : "County:"}</div>
             <div className="normal-case">{heading.county}</div>
           </div>
           <div className="flex flex-col xl:flex-row xl:justify-between">
-            <div className="font-bold">ZIP:</div>
-            <div className="normal-case">{heading.zip || "—"}</div>
+            <div className="font-bold">{es ? "Código postal:" : "ZIP Code:"}</div>
+            <div className="normal-case">{heading.zip || "Select a ZIP code"}</div>
           </div>
         </div>
 
         {/* Core Stats */}
         <div className="flex flex-col w-full text-md">
           {/* Households */}
-          <span className="font-bold text-xl mb-1">Statistics</span>
+          <span className="font-bold text-xl mb-1">{es ? "Estadísticas" : "Statistics"}</span>
           <div className="flex justify-between mb-2">
-            <div className="font-medium">Households:</div>
+            <div className="font-medium">{es ? "Hogares:" : "Households:"}</div>
             <div className="normal-case">{fmt(households)}</div>
           </div>
 
           {/* Schools (optional) */}
           {schools && (
             <>
-              <span className="font-bold text-xl mb-1">Schools</span>
+              <span className="font-bold text-xl mb-1">{es ? "Escuelas" : "Schools"}</span>
               <div className="flex justify-between">
-                <div className="font-medium">Total Schools:</div>
+                <div className="font-medium">{es ? "Total de escuelas:" : "Total Schools:"}</div>
                 <div className="normal-case">{fmt(schools.total)}</div>
               </div>
               <div className="flex justify-between">
-                <div className="font-medium">Elementary:</div>
+                <div className="font-medium">{es ? "Escuelas primarias:" : "Elementary schools:"}</div>
                 <div className="normal-case">{fmt(schools.elementary)}</div>
               </div>
               <div className="flex justify-between">
-                <div className="font-medium">Middle:</div>
+                <div className="font-medium">{es ? "Escuelas secundarias:" : "Middle schools:"}</div>
                 <div className="normal-case">{fmt(schools.middle)}</div>
               </div>
               <div className="flex justify-between">
-                <div className="font-medium">High:</div>
+                <div className="font-medium">{es ? "Escuelas secundarias:" : "High schools:"}</div>
                 <div className="normal-case">{fmt(schools.high)}</div>
               </div>
               <div className="flex justify-between">
-                <div className="font-medium">Other:</div>
+                <div className="font-medium">{es ? "Otras escuelas:" : "Other schools:"}
+</div>
                 <div className="normal-case">{fmt(schools.other)}</div>
               </div>
             </>
