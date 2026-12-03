@@ -112,7 +112,7 @@ export default function SidebarNav() {
             style={{
                 left: showDesktopMenu ? "var(--sidebar-width)" : "0px",
                 zIndex: 9999,
-                transition: "left 0.3s ease"
+                /* transition: "left 0.3s ease" */
             }}
             onClick={() => setShowDesktopMenu(!showDesktopMenu)}
             aria-label="Toggle navigation menu"

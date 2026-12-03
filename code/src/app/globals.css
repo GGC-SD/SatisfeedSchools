@@ -243,7 +243,7 @@ h6 {
     height: 100vh;
     overflow: hidden;
     z-index: 2000;
-    transition: width 0.3s ease;
+    /* transition: width 0.3s ease; */
 }
 
 .sidebar-container.sidebar-open {
@@ -326,5 +326,81 @@ h6 {
   }
   .library-map .maplibregl-ctrl-group button:hover {
     @apply bg-[var(--map-btn-bg-hover)];
+  }
+}
+
+.login-page {
+  padding: 0;
+}
+
+.login-card.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background-color: #ffe0ad;
+}
+
+.login-brand {
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1.5rem 2rem;
+}
+
+.login-brand img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+.login-form-panel {
+  box-shadow: -6px 0 18px rgb(0 0 0 / 8%);
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background-color: #fff;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 580px;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.login-form .form-control {
+  min-height: 54px;
+}
+
+.login-submit.btn {
+  --bs-btn-bg: #ff9700;
+  --bs-btn-border-color: #ff9700;
+  --bs-btn-hover-bg: #ee8d00;
+  --bs-btn-hover-border-color: #ee8d00;
+  min-height: 50px;
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .login-card.card {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    grid-template-rows: 1fr;
+  }
+
+  .login-brand {
+    padding: 3rem;
+  }
+
+  .login-brand img {
+    max-width: 7600px;
+  }
+
+  .login-form-panel {
+    border-radius: 1.75rem 0 0 1.75rem;
   }
 }
