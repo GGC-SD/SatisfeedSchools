@@ -106,7 +106,7 @@ export default function CountyStatsCard({
           </div>
           <div className="flex flex-col xl:flex-row xl:justify-between">
             <div className="font-bold">{es ? "Código postal:" : "ZIP Code:"}</div>
-            <div className="normal-case">{heading.zip || "Select a ZIP code"}</div>
+            <div className="normal-case">{heading.zip || (es ? "Seleccione un código postal en el menú de arriba" : "Select a ZIP code above")}</div>
           </div>
         </div>
 
@@ -150,9 +150,9 @@ export default function CountyStatsCard({
           {/* Libraries (optional, total only) */}
           {typeof librariesTotal !== "undefined" && (
             <>
-              <span className="font-bold text-xl mb-1 mt-2">Libraries</span>
+              <span className="font-bold text-xl mb-1 mt-2">{es ? "Bibliotecas" : "Libraries"}</span>
               <div className="flex justify-between">
-                <div className="font-medium">Total Libraries:</div>
+                <div className="font-medium">{es ? "Total de bibliotecas:" : "Total Libraries:"}</div>
                 <div className="normal-case">{fmt(librariesTotal)}</div>
               </div>
             </>

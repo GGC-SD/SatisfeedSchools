@@ -74,7 +74,7 @@ export default function KeyOverlay({ currentMap }: KeyProps) {
           <>
             <div className="flex gap-1 items-center">
               <div className="w-6 h-6 bg-[#FF9700] rounded-full border-2 border-white" />
-              <p>{es ? "Pantry" : "Food Pantry"}</p>
+              <p>{es ? "Despensa" : "Food Pantry"}</p>
             </div>
 
               <div className="flex gap-1 items-center">
@@ -88,7 +88,7 @@ export default function KeyOverlay({ currentMap }: KeyProps) {
               <div className="w-7 h-7 rounded-full border-[3px] border-[#000] flex items-center justify-center">
                 <div className="w-5 h-5 bg-[#f97316] rounded-full" />
               </div>
-              <p>{es ? "Pantry Seleccionada" : "Selected Pantry"}</p>
+              <p>{es ? "Despensa Seleccionada" : "Selected Pantry"}</p>
             </div>
 
             <div className="flex gap-1 items-center">

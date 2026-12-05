@@ -9,6 +9,7 @@ import DashboardPantryMap, {
   type PantryFoodStats,
   type PantryLocation,
 } from "../map/dashboard-pantry-map";
+import { useLanguage } from "@/components/LanguageContext";
 
 import DataCard from "../ui/data-card";
 import SearchableDropdown from "../filters/searchable-dropdown";
@@ -174,6 +175,8 @@ function isInsideBoundary(
 
 
 export default function PantryDisplay() {
+  const { language } = useLanguage();
+  const es = language === "es";
   const [pantries, setPantries] = useState<PantryLocation[]>([]);
   const [selectedPantry, setSelectedPantry] =
     useState<PantryLocation | null>(null);
@@ -466,10 +469,10 @@ export default function PantryDisplay() {
             households={householdsInBoundary}
             sections={[
               {
-                title: "Food Pantries",
+                title: es ? "Despensas de alimentos" : "Food Pantries",
                 rows: [
                   {
-                    label: "Pantries in selected area",
+                    label: es ? "Despensas en el área seleccionada" : "Pantries in selected area",
                     value: pantriesInBoundary,
                   },
                 ],
