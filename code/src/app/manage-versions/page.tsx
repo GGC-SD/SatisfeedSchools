@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Header from "@/components/ui/header";
-import { Container, Row, Col, Table, Button, Spinner, Modal, Alert } from "react-bootstrap";
-import SidebarNav from "@/components/ui/sidebar";
+import { Row, Col, Table, Button, Spinner, Modal, Alert } from "react-bootstrap";
+import { SidebarLayout } from "@/components/ui/sidebar";
 import { collection, getDocs, runTransaction, serverTimestamp, doc, orderBy, query, onSnapshot, limit, type Timestamp } from "firebase/firestore";
 import { db } from "@/firebase/firebaseConfig";
 import { useAuth } from "@/firebase/authContext";
@@ -159,12 +159,9 @@ export default function ManageVersionsPage() {
     };
 
     return (
-        <Container fluid className="p-0">
+        <SidebarLayout>
             <Row className="m-0 vh-100">
-                <Col md={3} lg={2} className="d-none d-md-block p-0">
-                    <SidebarNav />
-                </Col>
-                <Col md={9} lg={10} className="p-4">
+                <Col xs={12} className="p-4">
                     <h2 className="mb-4">🗑 Manage Data Versions</h2>
 
                     {message && <Alert variant="info">{message}</Alert>}
@@ -270,6 +267,6 @@ export default function ManageVersionsPage() {
                     </Modal>
                 </Col>
             </Row>
-        </Container>
+        </SidebarLayout>
     );
 }

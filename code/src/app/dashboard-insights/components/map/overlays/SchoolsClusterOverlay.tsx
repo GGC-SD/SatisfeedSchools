@@ -169,9 +169,9 @@ export default function SchoolsClusterOverlay({
 
       // Add logo for individual school markers
       if (!m.hasImage(SCHOOL_ICON_ID)) {
-        const schoolIcon = await m.loadImage("/small_school_logo.png");
+        const schoolIcon = await m.loadImage("/marker-school-filled.png");
         if (unmounted) return;
-        m.addImage(SCHOOL_ICON_ID, schoolIcon.data);
+        m.addImage(SCHOOL_ICON_ID, schoolIcon.data, { pixelRatio: 4 });
       }
 
       // Defensive remove before re-adding to avoid duplicate IDs
@@ -243,7 +243,7 @@ export default function SchoolsClusterOverlay({
         filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": SCHOOL_ICON_ID,
-          "icon-size": 0.05,
+          "icon-size": 1.125,
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },

@@ -11,10 +11,11 @@ import { canUseAdminPages, canManageAdmins } from "@/firebase/roles"
 import { useLanguage } from "@/components/LanguageContext";
 
 // This component wraps React Bootstrap's Nav.Link with Next.js Link for client-side navigation
-const NavLink = ({ href, active, children, onClick = () => {} }: {
+const NavLink = ({ href, active, children, className = "", onClick = () => {} }: {
     href: string;
     active?: boolean;
     children: ReactNode;
+    className?: string;
     onClick?: () => void;
 }) => {
     return (
@@ -23,7 +24,7 @@ const NavLink = ({ href, active, children, onClick = () => {} }: {
             href={href}
             active={active}
             onClick={onClick}
-            className={active ? "bg-secondary" : ""}
+            className={active ? "bg-secondary " + className : className}
             style={{ borderRadius: "5px", padding: "10px 15px" }}
         >
             {children}
@@ -179,23 +180,22 @@ export default function SidebarNav() {
                 className="bg-dark text-white"
                 placement="start"
             >
-                <Offcanvas.Header closeButton closeVariant="white">
-                    <div>
-                        <img
-                        src = "/Satisfeed logo white.png"
-                        alt = "Satisfeed logo"
-                        className = "satisfeed-sidebar-logo img-fluid mb-2"
-                        />
-                    </div>
+                <Offcanvas.Header closeButton closeVariant="white" className="gap-3">
+                    <img
+                        src="/Satisfeed logo.svg"
+                        alt="Satisfeed logo"
+                        className="satisfeed-sidebar-logo bg-white rounded p-2"
+                    />
                     <Offcanvas.Title>{t.navigation}</Offcanvas.Title>
                 </Offcanvas.Header>
                 <Offcanvas.Body>
-                    <Nav className="flex-column">
+                    <Nav className="mobile-sidebar-nav flex-column">
                         {navItems.map((item) => (
                             <NavLink
                                 key={item.path}
                                 href={item.path}
                                 active={pathname === item.path}
+                                className="text-white"
                                 onClick={() => setShowMobileMenu(false)}
                             >
                                 {item.label}

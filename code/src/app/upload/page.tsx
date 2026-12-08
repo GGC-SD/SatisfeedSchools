@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Container, Form, Button, Alert, Spinner, Row, Col } from "react-bootstrap";
-import SidebarNav from "@/components/ui/sidebar";
+import { Form, Button, Alert, Spinner, Row, Col } from "react-bootstrap";
+import { SidebarLayout } from "@/components/ui/sidebar";
 import { useAuth } from "@/firebase/authContext";
 import { useRouter } from "next/navigation";
 import { canUseAdminPages } from "@/firebase/roles";
@@ -76,12 +76,9 @@ export default function UploadPage() {
     };
 
     return (
-        <Container fluid className="p-0">
+        <SidebarLayout>
             <Row className="m-0 vh-100">
-                <Col md={3} lg={2} className="d-none d-md-block p-0">
-                    <SidebarNav />
-                </Col>
-                <Col md={9} lg={10} className="d-flex justify-content-center align-items-center">
+                <Col xs={12} className="d-flex justify-content-center align-items-center">
                     <div className="text-center w-100" style={{maxWidth: "500px"}}>
                         <h2 className="text-center">📂 Upload CSV Files</h2>
                         <Form>
@@ -101,6 +98,6 @@ export default function UploadPage() {
                     </div>
                 </Col>
             </Row>
-        </Container>
+        </SidebarLayout>
 );
 }

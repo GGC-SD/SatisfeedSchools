@@ -120,9 +120,9 @@ export default function LibrariesClusterOverlay({
       
       //Add logo for libary points
       if(!m.hasImage(LIBARY_ICON_ID)) {
-        const libIcon= await m.loadImage("/libary-icon.png");
+        const libIcon= await m.loadImage("/marker-library-filled.png");
         if (unmounted) return;
-        m.addImage(LIBARY_ICON_ID, libIcon.data);
+        m.addImage(LIBARY_ICON_ID, libIcon.data, { pixelRatio: 4 });
       }
 
 
@@ -199,7 +199,7 @@ export default function LibrariesClusterOverlay({
         filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": LIBARY_ICON_ID,
-          "icon-size": 0.045,
+          "icon-size": 1.125,
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },

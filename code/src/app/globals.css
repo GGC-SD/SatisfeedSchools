@@ -260,6 +260,11 @@ h6 {
     box-sizing: border-box;
 }
 
+.mobile-sidebar-nav .nav-link:focus-visible {
+    outline: 2px solid #ffb84d;
+    outline-offset: 2px;
+}
+
 .sidebar-navigation-title {
     display: flex;
     justify-content: center;

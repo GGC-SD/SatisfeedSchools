@@ -13,7 +13,7 @@ import {
 import { useLanguage } from "@/components/LanguageContext";
 
 // Place image you want in the project's /public directory.
-const PANTRY_ICON_PATH = "/pantry-marker-icon.png";
+const PANTRY_ICON_PATH = "/marker-pantry-filled.png";
 
 export type PantryLocation = {
   /** Firestore document ID; used to identify a pantry. */
@@ -338,7 +338,7 @@ export default function PantryClusterOverlay({
             }
 
             if (!m.hasImage(pantryIconId)) {
-              m.addImage(pantryIconId, image.data);
+              m.addImage(pantryIconId, image.data, { pixelRatio: 4 });
               addedPantryImage = true;
             }
             hasPantryImage = m.hasImage(pantryIconId);
@@ -428,7 +428,7 @@ export default function PantryClusterOverlay({
             filter: ["!", ["has", "point_count"]],
             layout: {
               "icon-image": pantryIconId,
-              "icon-size": 0.045,
+              "icon-size": 1.125,
               "icon-anchor": "center",
               "icon-allow-overlap": true,
               "icon-ignore-placement": true,
