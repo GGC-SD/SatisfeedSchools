@@ -1,0 +1,26 @@
+services:
+  frontend:
+    image: satisfeed-nginx:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - backend
+
+  backend:
+    image: satisfeed-schools:latest
+    env_file:
+      - ../.env
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase-service-account.json
+    expose:
+      - "3000"
+    volumes:
+      - schools-data:/app/public/data
+      - ../serviceaccountkey.json:/run/secrets/firebase-service-account.json:ro
+
+volumes:
+  schools-data:
