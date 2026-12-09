@@ -2,7 +2,7 @@
   "$schema": "https://typedoc.org",
   "entryPoints": ["./src"],
   "entryPointStrategy": "expand",
-  "out": "docs/api",
+  "out": "typedoc/api",
   "exclude": [
     "**/*.next/**",
     "**/node_modules/**",

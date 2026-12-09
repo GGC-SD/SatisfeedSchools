@@ -55,14 +55,14 @@ Manual Firebase Console changes are not logged.
 
 Adding admins requires approved Firebase server credentials.
 
-Place `serviceaccountkey.json` in the `code` folder and add this
-to `code/.env`:
+Place `serviceaccountkey.json` in the repository root and add this
+to `.env`:
 
 ```dotenv
 GOOGLE_APPLICATION_CREDENTIALS=./serviceaccountkey.json
 ```
 
-Restart with `npm run dev` from the `code` folder.
+Restart with `npm run dev` from the repository root.
 
 Keep both files out of Git and the key out of Docker images.
 For AWS, configure credentials on the hosted server separately.

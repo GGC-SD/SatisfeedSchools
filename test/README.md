@@ -9,26 +9,24 @@ This folder contains all test files for the project.
 
 ## How to Run Tests
 
-### Runs **unit tests only** (Run this command from within the code/ directory)
+### Runs **unit tests only** (Run this command from the repository root)
 
 ```bash
 npm test
 ```
 
-### Runs **end-to-end tests only** (Run this command from within the code/ directory)
+### Runs **end-to-end tests only** (Run this command from the repository root)
 
 Playwright requires the app to be running first.
 Step 1: Start the app (Terminal #1):
 
 ```bash
-cd code
 npm run dev
 ```
 
 Step 2: Run the tests (Terminal #2):
 
 ```bash
-cd code
 npx playwright test
 ```
 

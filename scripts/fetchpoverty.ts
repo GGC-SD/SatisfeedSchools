@@ -63,7 +63,7 @@ async function fetchGeorgiaPovertyData(): Promise<
 
   if (!apiKey) {
     throw new Error(
-        "Missing CENSUS_API_KEY in code/.env.local"
+        "Missing CENSUS_API_KEY in the root .env.local"
     );
   }
 
