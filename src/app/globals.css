@@ -1,0 +1,411 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-100 text-gray-800;
+  font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-bold;
+}
+
+.satisfeed-orange{
+  @apply bg-[#FF9700]
+}
+
+.satisfeed-orange-button {
+  background-color: #FF9700 !important;
+  border-color: #1d3b32 !important;
+  color: #212529 !important;
+}
+
+.satisfeed-orange-button:hover {
+  background-color: #FF9700 !important;
+}
+
+.satisfeed-orange-light {
+  background-color: #FF9700 !important;
+}
+
+/* Dashboard Header */
+
+.dashboard-header-logo{
+  @apply pt-10 pb-2 md:py-1 px-2 md:px-8 satisfeed-orange w-full text-center md:text-start;
+} 
+
+.dashboard-header{
+  @apply pt-10 pb-2 md:py-4 px-2 md:px-10 satisfeed-orange w-full text-center md:text-start;
+}
+
+/* Tabs */
+.tab-basic{
+ @apply w-fit px-2 py-1 rounded-t-md;
+}
+
+.tab-selected{
+  @apply bg-neutral-200 font-bold;
+}
+
+.tab-unselected{
+  @apply bg-neutral-400 text-neutral-600;
+  @apply duration-150 ease-in-out hover:brightness-[1.15] 
+}
+
+/* button */
+.button-insights{
+  @apply bg-[#FF9700] py-1 px-2 rounded-lg font-semibold text-lg transition-transform duration-200 ease-in-out hover:scale-105 hover:bg-[#cf7c00] active:scale-95
+}
+
+/* Card Styling */
+.card {
+  @apply bg-white p-4 rounded-lg;
+}
+
+.child-component-borders {
+  @apply border-4 border-[#FF9700] rounded-lg;
+}
+
+.dropdown-container {
+  @apply flex items-center justify-between gap-4 w-full;
+}
+
+.dropdown-basic{
+  @apply w-full border-4 border-[#FF9700] rounded-lg font-bold py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#FF9700]
+}
+
+/* Header Styling */
+.header {
+  @apply text-center py-6;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  @apply flex flex-col h-full p-6 min-h-screen;
+}
+
+.grid-container {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8;
+}
+
+.chart-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.map-section path {
+  fill: #f9f9f9;
+  stroke: #ffffff;
+  stroke-width: 0.5;
+  transition: fill-opacity 0.2s ease-in-out;
+}
+
+.map-section path:hover {
+  fill-opacity: 0.7;
+  cursor: pointer;
+}
+
+.tooltip {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #dedbdb;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+}
+
+/* Page Layout for Login and Register */
+.auth-page {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: url("/Satisfeed logo.png") no-repeat center center;
+  background-size: auto;
+  background-attachment: fixed;
+  background-position: center center;
+}
+
+/* Left Side */
+.auth-left {
+  background: rgba(255, 255, 255, 0.5);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-left h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1d3b32;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.auth-left p {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Right Side */
+.auth-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Elements */
+.auth-card .form-label {
+  font-weight: bold;
+  color: #333;
+}
+
+.auth-card .form-control {
+  background: #f8f9fa;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.auth-card .btn-primary {
+  background-color: #007bff;
+  border: none;
+}
+
+.auth-card .btn-primary:hover {
+  background-color: #0056b3;
+}
+
+:root {
+  --map-btn-bg: #FF9700;
+  --map-btn-bg-hover: #cf7c00;
+  --map-btn-radius: 4px;
+  --map-btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --map-btn-border: 0.5px solid #1d3b32;
+  --map-btn-padding: 6px 10px;
+  --map-btn-font-size: 14px;
+  --satisfeed-sidebar-logo-width: clamp(110px, 12vw, 150px);
+  --dashboard-title-font-size: clamp(1.75rem, 4vw, 2.25rem);
+  --sidebar-width: clamp(190px, 4vw, 220px);
+  --dashboard-header-logo-size: clamp(140px, 25vw, 260px);
+  --dashboard-header-padding: clamp(2rem, 6vw, 4.5rem);
+  --satisfeed-primary: #FF9700 /* This code can be further implemented if we want to re-use the main Satisfeed Color easily. */
+}
+
+.dashboard-main-header {
+  position: relative;
+  text-align: center;
+  padding: var(--dashboard-header-padding) 1rem;
+
+
+
+  background-repeat: repeat;
+  background-position: center;
+  background-size: var(--dashboard-header-logo-size);
+}
+
+.satisfeed-sidebar-logo {
+  width: var(--satisfeed-sidebar-logo-width);
+  height: auto;
+  center: center;
+  
+  
+}
+
+.dashboard-page-title {
+  font-size: var(--dashboard-title-font-size);
+}
+
+/* Sidebar Styling */
+.sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 2000;
+    /* transition: width 0.3s ease; */
+}
+
+.sidebar-container.sidebar-open {
+    width: var(--sidebar-width);
+}
+
+.sidebar-container.sidebar-closed {
+    width: 0;
+}
+
+.sidebar-container .navbar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.mobile-sidebar-nav .nav-link:focus-visible {
+    outline: 2px solid #ffb84d;
+    outline-offset: 2px;
+}
+
+.sidebar-navigation-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+  .sidebar-page-layout:has(> .sidebar-container.sidebar-open) {
+    padding-left: var(--sidebar-width);
+  }
+  .row > .dashboard-content-padding {
+    padding-inline: 2.5rem;
+}
+}
+
+.sidebar-page-layout .auth-page {
+    width: 100%;
+}
+
+
+/* Pantry map navigation buttons */
+.pantry-map .maplibregl-ctrl-group button {
+  background-color: #FF9700;
+  border-color: #ffffff;
+}
+
+/* Darker orange on hover */
+.pantry-map .maplibregl-ctrl-group button:hover {
+  background-color: #e68600;
+}
+
+/* Keyboard focus */
+.pantry-map .maplibregl-ctrl-group button:focus-visible {
+  outline: 2px solid #1d3b32;
+  outline-offset: 2px;
+}
+
+
+
+
+
+
+@layer components {
+  .t-reset-btn {
+    @apply py-[3px] px-[8px] text-[16px] border transition-colors;
+    @apply rounded-[var(--map-btn-radius)] shadow-[var(--map-btn-shadow)];
+    @apply border-[0.5px] border-[#000000];
+    @apply bg-[var(--map-btn-bg)] hover:bg-[var(--map-btn-bg-hover)] !important;
+  }
+}
+
+@layer components {
+  .school-map .maplibregl-ctrl-group button {
+    @apply bg-[var(--map-btn-bg)] border border-[0.5px] border-[#1d3b32];
+  }
+  .school-map .maplibregl-ctrl-group button:hover {
+    @apply bg-[var(--map-btn-bg-hover)];
+  }
+}
+
+@layer components {
+  .library-map .maplibregl-ctrl-group button {
+    @apply bg-[var(--map-btn-bg)] border border-[0.5px] border-[#1d3b32];
+  }
+  .library-map .maplibregl-ctrl-group button:hover {
+    @apply bg-[var(--map-btn-bg-hover)];
+  }
+}
+
+.login-page {
+  padding: 0;
+}
+
+.login-card.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background-color: #ffe0ad;
+}
+
+.login-brand {
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1.5rem 2rem;
+}
+
+.login-brand img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+.login-form-panel {
+  box-shadow: -6px 0 18px rgb(0 0 0 / 8%);
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background-color: #fff;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 580px;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.login-form .form-control {
+  min-height: 54px;
+}
+
+.login-submit.btn {
+  --bs-btn-bg: #ff9700;
+  --bs-btn-border-color: #ff9700;
+  --bs-btn-hover-bg: #ee8d00;
+  --bs-btn-hover-border-color: #ee8d00;
+  min-height: 50px;
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .login-card.card {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    grid-template-rows: 1fr;
+  }
+
+  .login-brand {
+    padding: 3rem;
+  }
+
+  .login-brand img {
+    max-width: 7600px;
+  }
+
+  .login-form-panel {
+    border-radius: 1.75rem 0 0 1.75rem;
+  }
+}

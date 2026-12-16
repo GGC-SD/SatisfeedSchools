@@ -1,0 +1,14 @@
+.git
+.gitignore
+.next
+node_modules
+docker
+archive
+docs-Fall2026
+media
+*.log
+test-results
+
+# Keep secret files out of the build.
+**/.env*
+serviceaccountkey.json

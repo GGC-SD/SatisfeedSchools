@@ -12,13 +12,13 @@ This semester work expends the orginal dashboard by creating a new section for p
 ## Project Documentation:
 [Project Demo](https://app.powerbi.com/view?r=eyJrIjoiMGViYzE1YzktZmEzNi00OTJhLThhNWQtZDRkMjczOTZlNzAxIiwidCI6ImNmOTU1MmRiLTY2MGEtNGE5MS05YmQ2LTY1YzIzMDBmOWNiMSIsImMiOjF9)\
 [Project Website](https://satisfeeddashboardproject.carrd.co)\
-Project Poster (in the Docs folder)\
+[Project Poster](archive/docs-Spr2025/ITEC%204230%20Project%20Poster%20-%20Satisfeed.pdf)\
 [Final Report](https://github.com/user-attachments/files/20028096/Final_Report-_Team_Satisfeed.docx)
 
 ### Updates Fall 2025
 [Project Demo Vlog](https://youtu.be/BCJqnT96kgE)\
-[Project Poster](https://github.com/GGC-SD/SatisfeedSchools/blob/main/docs-Fall2025/Satisfeed-flyer.pdf)\
-[Final Report](https://github.com/GGC-SD/SatisfeedSchools/blob/main/docs-Fall2025/Satisfeed%20Dashboard%20Final%20Report.pdf)
+[Project Poster](archive/docs-Fall2025/Satisfeed-flyer.pdf)\
+[Final Report](archive/docs-Fall2025/Satisfeed%20Dashboard%20Final%20Report.pdf)
 
 ### Updates Fall 2026
 [Project Demo Vlog](https://youtu.be/d2-rGP5RyPs)\
@@ -89,39 +89,77 @@ Inveractive map overlay showing schools, now allow to see the free lunch eligabl
 
 ---
 
-## Installation Steps
-1. Clone the repo: git clone https://github.com/nhuthanhtran/Satisfeed
-2. Install dependencies: install npm with "npm install"
-3. Add environment variables to .env file in root directory
-### Updates Fall 2025 
-4. Ensure MapLibre is installed
-```
-npm install maplibre-gl
-```
-5. Apply updated environment variables
-```
-NEXT_PUBLIC_MAPTILER_KEY=
-LOCATIONIQ_KEY=
+## Run locally
+
+1. Clone this repository and open a terminal at its root.
+2. Run `npm ci`.
+3. Put the Firebase configuration and any required `NEXT_PUBLIC_MAPTILER_KEY` and `LOCATIONIQ_KEY` values in a root `.env` file. Keep local credentials out of Git.
+4. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000).
+
+For admin access, create an account, verify your email, and ask a superadmin to grant access.
+
+- [Docker setup](docker/README.md)
+- [Tests](test/README.md)
+- [Manage Admins and server credentials](src/app/manage-admins/README.md)
+
+## Public map data
+
+Schools, libraries, and pantries load from JSON files to avoid
+reading their Firestore collections whenever someone uses the map.
+
+After changing location data in Firestore, run this from the repository root:
+
+```bash
+npx tsx scripts/export-public-data.ts
 ```
 
-7. Verify Firebase credentials include rules for new data models.
+The script requires the approved `serviceaccountkey.json`.
+It reads Firestore once per export and updates the three JSON files
+in public/data: libraries, pantries, and schools. Review and commit the updated files.
 
-## Running Steps
-1. Run the development server:
-   
+Visitors do not need credentials. Refresh the page to load updated data.
+
+## Import Georgia food pantries
+
+The pantry importer follows the same workflow as the school and library
+importers: it downloads every Georgia `food_pantry` page from FeedAM's bulk
+API, transforms each row into the shape used by the pantry dashboard, and
+upserts it into the Firestore `pantries` collection.
+
+1. Put the Firebase Admin service-account JSON at
+   `serviceaccountkey.json` (the file is gitignored).
+2. From the repository root, run:
+
+```bash
+npm run fetch:pantries
 ```
-npm run dev  
-# or  
-yarn dev  
-# or  
-pnpm dev  
-# or  
-bun dev  
-```  
-    
-2. Open http://localhost:3000 with your browser to see the result.
-3. Sign up for an account and verify with your email to get approved as an admin.
-4. You can start editing the page by modifying app/page.tsx. The page auto-updates as you edit the file.
+
+Firestore document IDs use the stable form `feedam_<resource id>`, so reruns
+update records instead of duplicating them. The import preserves FeedAM's
+upstream source and last-verification date. Data attribution: Data from Feed
+America, [feedam.org](https://feedam.org), EIN 92-1761881 (CC BY 4.0).
+
+## Import NCES school lunch statistics
+
+Export a school-level ELSi CSV or ZIP containing the 12-digit NCES school ID,
+free-lunch eligible students, reduced-price eligible students, and the combined
+free/reduced count. First run the importer without `--commit` to verify the
+source rows and Firestore ID matches:
+
+```bash
+npm run import:school-lunch -- ELSIexport.csv
+```
+
+After reviewing the summary, apply the supplemental fields:
+
+```bash
+npm run import:school-lunch -- ELSIexport.csv --commit
+```
+
+The importer updates only `lunchStats.*` on existing documents in the
+`schools` collection. It does not write `enrollment`, create incomplete school
+documents, or replace the rest of a school document. Rows containing NCES
+missing/data-quality symbols or non-reconciling totals are skipped.
 
 ## Spring 2025 Team
 Caleb Cedeno - Project Manager & Visualizations 
@@ -190,4 +228,3 @@ and is used as a placeholder.
 ## License
 This project is licensed under the [MIT License](LICENSE).  
 © 2026 Georgia Gwinnett College
-
